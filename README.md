@@ -1,6 +1,6 @@
 # 🧠 Recall MCP — Long-term Memory for AI Agents
 
-> **Your agent finally remembers what it did yesterday.** Cross-session, persistent, semantic memory for any MCP-compatible agent (Claude Desktop, Cursor, Cline, Continue, …).
+> **Your agent finally remembers what it did yesterday.** Cross-session, persistent, searchable memory for any MCP-compatible agent (Claude Desktop, Cursor, Cline, Continue, …).
 
 [![MCP Compatible](https://img.shields.io/badge/MCP-2024--11--05-blue)](https://modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
@@ -10,7 +10,15 @@
 
 ---
 
-## 🎯 The Problem (worth 100,000+ GitHub stars)
+## Try an isolated memory session
+
+From a fresh checkout, run `python test_recall.py`. The smoke test starts Recall over MCP stdio in a temporary directory with a separate SQLite file, so it won't touch your normal memory. To try your own example after configuring an MCP client, save a fictional project convention, restart the client, and use `recall` to search for the same phrase.
+
+Recall uses SQLite FTS5 with ranking and freshness signals; it isn't an embedding search engine. Treat retained notes as application data: don't send credentials, customer records, or sensitive transcripts to the memory store. A secret filter is a safeguard, not a guarantee.
+
+If you use Recall across sessions, a star makes it easier to find the project again. A concrete issue is even better: include the search phrase, expected entry and a redacted example.
+
+## Why use persistent memory?
 
 Every time you start a new chat with Claude, Cursor, or any AI agent, **it starts from zero**. It doesn't remember:
 
